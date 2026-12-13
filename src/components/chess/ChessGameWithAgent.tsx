@@ -187,7 +187,7 @@ export function ChessGameWithAgent() {
       const squaresArray = Array.isArray(squares) ? squares : [squares];
       const styles: Record<string, React.CSSProperties> = {};
       
-      squaresArray.forEach((sq: any) => {
+      squaresArray.forEach((sq: { square: string; color: string }) => {
         const color = sq.color === 'green' ? 'rgba(0, 255, 0, 0.4)' :
                      sq.color === 'blue' ? 'rgba(0, 0, 255, 0.4)' :
                      sq.color === 'yellow' ? 'rgba(255, 255, 0, 0.4)' :
