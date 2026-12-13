@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { useFrontendTool, useCopilotChat, useCopilotReadable } from '@copilotkit/react-core';
 import { CopilotSidebar } from '@copilotkit/react-ui';
 import { MessageRole, TextMessage } from '@copilotkit/runtime-client-gql';
@@ -596,7 +597,7 @@ export default function SudokuGameWithAgent() {
     <main className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
       {/* Back to Home Button */}
       <div className="fixed top-4 left-4 z-50">
-        <a
+        <Link
           href="/"
           className="flex items-center gap-2 px-4 py-2 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 text-gray-700 hover:text-indigo-600"
         >
@@ -615,7 +616,7 @@ export default function SudokuGameWithAgent() {
             />
           </svg>
           <span className="font-medium">Back to Games</span>
-        </a>
+        </Link>
       </div>
       
       <TeachingProgress

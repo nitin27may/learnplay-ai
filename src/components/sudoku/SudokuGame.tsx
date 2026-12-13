@@ -6,7 +6,7 @@ import { NumberPad } from './NumberPad';
 import { GameControls } from './GameControls';
 import { Difficulty } from '@/lib/sudoku/types';
 import { CellAnnotation } from '@/lib/sudoku/annotations';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useSyncExternalStore } from 'react';
 
 interface ExternalCellUpdate {
   row: number;
@@ -23,16 +23,15 @@ interface SudokuGameProps {
   externalCellUpdate?: ExternalCellUpdate | null;
 }
 
+const subscribeNothing = () => () => {};
+
 export function SudokuGame({ initialDifficulty = 'medium', annotations = [], annotationMessage, onGridChange, externalCellUpdate }: SudokuGameProps) {
-  const [mounted, setMounted] = useState(false);
+  // false during server render and hydration, true afterwards
+  const mounted = useSyncExternalStore(subscribeNothing, () => true, () => false);
   const [gameStarted, setGameStarted] = useState(false);
   const [gameIsPaused, setGameIsPaused] = useState(false);
   const lastExternalUpdateRef = useRef<number>(0);
   
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const {
     gameState,
     selectCell,

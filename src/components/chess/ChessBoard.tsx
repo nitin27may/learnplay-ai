@@ -1,5 +1,6 @@
 'use client';
 
+import type { ComponentProps } from 'react';
 import { Chessboard } from 'react-chessboard';
 import type { Square } from '@/lib/chess/types';
 
@@ -36,7 +37,7 @@ export function ChessBoard({
   
   return (
     <div className="w-full max-w-2xl mx-auto">
-      <Chessboard {...boardProps as any} />
+      <Chessboard {...(boardProps as ComponentProps<typeof Chessboard>)} />
     </div>
   );
 }
