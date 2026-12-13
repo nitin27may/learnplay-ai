@@ -1,7 +1,6 @@
 'use client';
 
-import type { ComponentProps } from 'react';
-import { Chessboard } from 'react-chessboard';
+import { Chessboard, type ChessboardOptions } from 'react-chessboard';
 import type { Square } from '@/lib/chess/types';
 
 interface ChessBoardProps {
@@ -19,25 +18,24 @@ export function ChessBoard({
   customSquareStyles = {},
   areDraggablePieces = true,
 }: ChessBoardProps) {
-  function handleDrop(sourceSquare: string, targetSquare: string) {
-    return onPieceDrop(sourceSquare as Square, targetSquare as Square);
-  }
-
-  const boardProps = {
+  const options: ChessboardOptions = {
     position,
-    onPieceDrop: handleDrop,
     boardOrientation,
-    customSquareStyles,
-    boardWidth: 600,
-    customBoardStyle: {
+    squareStyles: customSquareStyles,
+    allowDragging: areDraggablePieces,
+    boardStyle: {
       borderRadius: '4px',
       boxShadow: '0 2px 10px rgba(0, 0, 0, 0.5)',
     },
+    onPieceDrop: ({ sourceSquare, targetSquare }) =>
+      // targetSquare is null when the piece is dropped off the board
+      targetSquare !== null && onPieceDrop(sourceSquare, targetSquare),
   };
-  
+
+  // v5 fills its container, so the 600px board size is set here
   return (
-    <div className="w-full max-w-2xl mx-auto">
-      <Chessboard {...(boardProps as ComponentProps<typeof Chessboard>)} />
+    <div className="w-full max-w-[600px] mx-auto">
+      <Chessboard options={options} />
     </div>
   );
 }
