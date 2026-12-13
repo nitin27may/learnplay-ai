@@ -31,7 +31,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "@langchain/langgraph-cli": "^1.9.0",
+    "@langchain/langgraph-cli": "^1.10.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
@@ -50,6 +50,12 @@
     ],
     "ignoredBuiltDependencies": [
       "@scarf/scarf"
-    ]
+    ],
+    "overrides": {
+      "@hono/node-server@<2.1.3": "^2.1.3",
+      "graphql-scalars@>=1.24.1 <=2.0.0": "^2.0.1",
+      "katex@<0.18.2": "^0.18.2",
+      "undici@<6.29.1": "^6.29.1"
+    }
   }
 }

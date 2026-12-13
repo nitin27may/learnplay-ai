@@ -1,5 +1,5 @@
 import { Chess, Square as ChessJSSquare } from 'chess.js';
-import type { ChessMove, GameState, Square } from './types';
+import type { ChessMove, GameState, PieceSymbol, Square } from './types';
 
 export class ChessEngine {
   private game: Chess;
@@ -16,9 +16,9 @@ export class ChessEngine {
       return {
         from: result.from,
         to: result.to,
-        promotion: result.promotion as any,
+        promotion: result.promotion as PieceSymbol | undefined,
         san: result.san,
-        captured: result.captured as any,
+        captured: result.captured as PieceSymbol | undefined,
       };
     } catch {
       return null;
@@ -51,9 +51,9 @@ export class ChessEngine {
     return {
       from: move.from,
       to: move.to,
-      promotion: move.promotion as any,
+      promotion: move.promotion as PieceSymbol | undefined,
       san: move.san,
-      captured: move.captured as any,
+      captured: move.captured as PieceSymbol | undefined,
     };
   }
 
